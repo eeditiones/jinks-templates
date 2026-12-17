@@ -21,7 +21,7 @@
     "url": "https://github.com/eeditiones/jinks-templates.git"
   },
   "devDependencies": {
-    "@semantic-release/exec": "^7.1.0",
+    "@semantic-release/exec": "^8.0.0",
     "@semantic-release/git": "^11.0.0",
     "chai-html": "^3.2.0",
     "cypress": "^16.5.0",
