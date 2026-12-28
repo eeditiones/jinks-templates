@@ -7,6 +7,5 @@
     <license>GPLv3</license>
     <copyright>true</copyright>
     <type>library</type>
-    <target>jinks-templating</target>
-    <permissions user="tei" group="tei" password="simple" mode="rw-rw-r--" />
+    <target />
 </meta>
