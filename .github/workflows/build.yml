@@ -69,12 +69,19 @@ jobs:
           duncdrum/existdb:${{ matrix.exist-version }}
 
       - name: Wait for server to start
-        timeout-minutes: 1 
+        timeout-minutes: 2
         run: |
           echo "Waiting for server to start..."
           until docker logs exist 2>&1 | grep -q "Server has started"; do
             echo "Still waiting..."
             sleep 8
+          done
+          # Newer eXist versions may autodeploy packages only after the server
+          # has started, so wait until the deployment appears in the logs.
+          echo "Waiting for package deployment..."
+          until docker logs exist 2>&1 | grep -q "Deploying package http://tei-publisher.com/library/jinks-templates"; do
+            echo "Still waiting for package deployment..."
+            sleep 5
           done
 
       # Test

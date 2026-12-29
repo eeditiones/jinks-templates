@@ -23,9 +23,11 @@
   [ "$result" == 'Server has started' ]
 }
 
-# Make sure the package has been deployed
+# Make sure the package has been deployed.
+# Match the actual deployment log line: the bare package URI may appear
+# more than once, e.g. in a warning about a missing <target> in repo.xml.
 @test "logs show package deployment" {
-  result=$(docker logs exist | grep -ow -c 'http://tei-publisher.com/library/jinks-templates')
+  result=$(docker logs exist | grep -c 'Deploying package http://tei-publisher.com/library/jinks-templates' || true)
   [ "$result" -eq 1 ]
 }
 
