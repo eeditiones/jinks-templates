@@ -210,6 +210,34 @@ describe('Template Content in HTML mode should', () => {
       })
     })
 
+    it('Use module functions imported by an included partial', () => {
+      // An import inside a statically included partial applies to the whole
+      // template. Repeating the same import in the including template is harmless.
+      const list = '<ul><li>Application title: My app</li></ul>'
+      const cases = [
+        ['<section>[% include "pages/import.html" %]</section>',
+          `<section><aside>${list}</aside></section>`],
+        ['[% import "https://tei-publisher.com/jinks/xquery/demo" as "demo" at "modules/demo.xql" %]<section>[[ demo:sysinfo($title) ]][% include "pages/import.html" %]</section>',
+          `<section>${list}<aside>${list}</aside></section>`]
+      ]
+      cases.forEach(([template, expected]) => {
+        cy.request({
+          method: 'POST',
+          url: '/',
+          body: {
+            template,
+            params: {title: 'My app'},
+            mode: 'html'
+          },
+          failOnStatusCode: false
+        }).then(response => {
+          expect(response.status).to.eq(200)
+          expect(response.body).to.have.property('result')
+          expect(response.body.result).html.to.eq(expected)
+        })
+      })
+    })
+
     it('Use frontmatter', () => {
       const expected = '<article><h1>Lorem ipsum dolor sit amet</h1><p>Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p><footer>Published by Hans.</footer></article>'
       cy.request({
